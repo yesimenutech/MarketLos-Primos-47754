@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Market Los Primos - Auténtica Comida Mexicana en un ambiente elegante.">
+    <meta name="keywords" content="Market Los Primos, Comida Mexicana, Restaurante, Logan, Tacos, Auténtico, Alta Cocina, Hacienda">
+    <meta name="author" content="Market Los Primos">
+    <title>Market Los Primos – Authentic Mexican Food</title>
+    
+    <link rel="icon" id="favicon" type="image/png" href="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780342235/xjzqe7hyaawmocobbtaa.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+    <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset and Base Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Paleta Naranja Fuego y Negro Profundo */
+            --color-primary: #f57c00; /* Naranja Cempasúchil */
+            --color-primary-dark: #b25800; /* Naranja Barro */
+            --color-primary-light: #ffb74d; 
+            --color-bg-dark: #080808; /* Negro base */
+            --color-bg-card: #121212; 
+            --color-text-main: #f5f0e6; /* Blanco hueso */
+            --color-text-muted: #a3a3a3;
+            --font-display: 'Calistoga', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--color-bg-dark);
+        }
+
+        /* Borde Sarape (Arriba) y Fondo Azulejo Talavera Oscuro */
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-dark);
+            /* Patrón SVG Talavera Oscuro */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30c0-8.284 6.716-15 15-15 8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15-8.284 0-15-6.716-15-15zm-30 0c0-8.284 6.716-15 15-15 8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15-8.284 0-15-6.716-15-15zM15 60C6.716 60 0 53.284 0 45c0-8.284 6.716-15 15-15 8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15zM45 60c-8.284 0-15-6.716-15-15 0-8.284 6.716-15 15-15 8.284 0 15 6.716 15 15 0 8.284-6.716 15-15 15z' fill='%23f57c00' fill-opacity='0.02' fill-rule='evenodd'/%3E%3C/svg%3E");
+            overflow-x: hidden;
+            /* Borde superior estilo Sarape Tejido */
+            border-top: 10px solid;
+            border-image: repeating-linear-gradient(to right, var(--color-primary) 0, var(--color-primary) 15px, var(--color-primary-dark) 15px, var(--color-primary-dark) 30px, #000 30px, #000 45px, var(--color-primary-light) 45px, var(--color-primary-light) 60px) 1;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 10px; /* Debajo del borde sarape */
+            left: 0;
+            right: 0;
+            background-color: rgba(8, 8, 8, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--color-primary-dark);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: var(--font-display);
+            font-size: 26px;
+            color: var(--color-primary);
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.9);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--color-text-main);
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .navbar-toggler {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .toggler-icon {
+            width: 25px;
+            height: 2px;
+            background-color: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 90vh;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://res.cloudinary.com/dbbjxhvz5/image/upload/v1777151404/yiebnrm6l10wizbcdbp2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.75), rgba(8,8,8,1));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 900px;
+        }
+
+        .hero-logo-container {
+            margin-bottom: 10px;
+        }
+
+        .hero-logo {
+            max-height: 240px;
+            width: auto;
+            margin: 0 auto;
+            filter: drop-shadow(0px 10px 25px rgba(245, 124, 0, 0.4));
+        }
+
+        .hero-address {
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: var(--color-primary-light);
+            margin-top: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* Divisor Temático: Agave y Líneas */
+        .agave-divider {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            margin: 15px 0 30px 0;
+        }
+
+        .agave-divider.centered {
+            justify-content: center;
+            margin: 20px auto 35px auto;
+        }
+
+        .agave-divider .line {
+            height: 2px;
+            width: 50px;
+            background-color: var(--color-primary);
+        }
+
+        .agave-divider svg {
+            width: 35px;
+            height: 35px;
+            stroke: var(--color-primary);
+            filter: drop-shadow(0px 2px 5px rgba(0,0,0,0.8));
+        }
+
+        /* Section Titles - Estilo Rótulo Clásico */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--color-text-main);
+            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+            text-shadow: 2px 2px 0px var(--color-primary-dark), 4px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .section-title span {
+            color: var(--color-primary);
+        }
+
+        .section-title.centered {
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle.centered {
+            text-align: center;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--color-text-muted);
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        /* Marco de Hacienda (Arcos) */
+        .hacienda-frame {
+            position: relative;
+            padding: 15px;
+            background: var(--color-bg-dark);
+            border: 2px solid var(--color-primary-dark);
+            border-radius: 200px 200px 10px 10px; /* Estilo de arco arquitectónico */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 185px 185px 5px 5px; /* Sigue la forma del arco */
+            filter: contrast(1.15) saturate(1.2); 
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: rgba(15, 15, 15, 0.8);
+            border-top: 1px solid var(--color-primary-dark);
+            border-bottom: 1px solid var(--color-primary-dark);
+        }
+
+        .gallery-container-custom {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: var(--color-bg-dark);
+            border: 1px solid var(--color-primary-dark);
+            border-radius: 120px 120px 10px 10px; /* Arcos para la galería también */
+            padding: 8px;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(245, 124, 0, 0.2);
+        }
+
+        .gallery-img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 110px 110px 5px 5px;
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 120px 0;
+            position: relative;
+            background-image: linear-gradient(rgba(8,8,8,0.95), rgba(8,8,8,0.95)), url('https://res.cloudinary.com/dbbjxhvz5/image/upload/v1777151404/yiebnrm6l10wizbcdbp2.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .info-box {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(12, 12, 12, 0.95);
+            padding: 70px 50px;
+            border: 2px solid var(--color-primary);
+            text-align: center;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+        }
+
+        /* Adornos de forja en las esquinas */
+        .info-box::before, .info-box::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--color-primary-light);
+        }
+        .info-box::before {
+            top: -10px; left: -10px;
+            border-right: none; border-bottom: none;
+        }
+        .info-box::after {
+            bottom: -10px; right: -10px;
+            border-left: none; border-top: none;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-item h4 {
+            font-family: var(--font-display);
+            font-size: 22px;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.8);
+        }
+
+        .info-item p {
+            color: var(--color-text-main);
+            font-size: 15px;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-bg-dark);
+            padding: 80px 0 40px 0;
+            color: var(--color-text-muted);
+            border-top: 3px solid var(--color-primary-dark);
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            color: var(--color-text-main);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .footer-col p {
+            font-size: 15px;
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; gap: 40px; }
+            .info-box { padding: 50px 30px; }
+            .hacienda-frame { width: 90%; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler { display: flex; }
+            .nav-menu {
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                flex-direction: column;
+                background-color: rgba(12,12,12,0.98);
+                padding: 30px 20px; gap: 20px;
+                transform: translateY(-100%);
+                opacity: 0; visibility: hidden;
+                transition: all 0.3s ease;
+                border-bottom: 2px solid var(--color-primary);
+            }
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1; visibility: visible;
+            }
+            .section-title { font-size: 32px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo { max-height: 150px; }
+            .section-title { font-size: 28px; }
+            .about-image { height: 350px; }
+            .hacienda-frame { border-radius: 150px 150px 10px 10px; }
+            .about-image { border-radius: 135px 135px 5px 5px; }
+        }
+    </style>
+    
+    <script>
+        /* Configuración Menutech Limpia y Específica para Los Primos */
+        window.MENU_TECH_STATE = {
+            "lang":"en",
+            "showReservations":false,
+            "showAbout":true,
+            "showPromo":false,
+            "showGallery":true,
+            "showCatering":false,
+            "showInfo":true,
+            "showDelivery":false,
+            "cuid":"16b2467c-2bfd-4195-b7cc-56a05970a678",
+            "ruid":"b9f1fde0-d680-4aac-858b-3dd8a07ad9cd",
+            "title":"Market Los Primos",
+            "logoImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780342235/xjzqe7hyaawmocobbtaa.png",
+            "heroAddress":"45 W 500 N, Logan, UT 84321",
+            "heroImg":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780342247/pysa8csegldh8nh9riua.png",
+            "aboutImg1":"https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347696/qgqunraukkqgy8dnqga4.png",
+            "gallery":["https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347658/ukuajzekup69fkpbasri.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347660/dq5xu6m8t1ylyba1ncng.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347661/twquifeazo6j67edsdef.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347665/uo2lqypikuf2xhqnydah.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347667/lijzmkzeh93toesijbv2.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347670/wab2fy9xe5bxiz5zqbdt.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347671/jke6a6q8tdi0qufahccj.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347673/emotxabcmombwghft2ku.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347675/ztcvjdbecougoj8k1v9j.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347676/o8184ylaafavbqayt8af.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347677/zokrfwuppllv9ew8bzwp.png","https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780347679/mkhvmb9epjlbniviby1n.png"],
+            "contact":{
+                "phone":"(435) 755-5777",
+                "address":"45 W 500 N, Logan, UT 84321"
+            },
+            "socials":[
+                {"platform":"instagram","url":"https://www.instagram.com/marketlosprimoslogan/"},
+                {"platform":"facebook","url":"https://www.facebook.com/p/Los-Primos-Market-100093350994332/"}
+            ]
+        };
+    </script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="navbar-brand" id="nav-brand" data-es="Market Los Primos" data-en="Los Primos">Market Los Primos</a>
+            <button class="navbar-toggler" id="navbar-toggler" aria-label="Toggle navigation">
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+                <span class="toggler-icon"></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-es="Inicio" data-en="Home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery-section" class="nav-link" data-es="Nuestros Platillos" data-en="Our Dishes">Our Dishes</a>
+                </li>
+                <li class="nav-item" style="display: flex; align-items: center; gap: 10px; margin-left: 10px; border-left: 1px solid #333; padding-left: 20px;">
+                    <span id="lang-es" style="cursor: pointer; font-weight: 500; color: #a3a3a3; font-size: 13px; letter-spacing: 1px;">ES</span>
+                    <span style="color: #333;">|</span>
+                    <span id="lang-en" style="cursor: pointer; font-weight: 700; color: var(--color-primary); font-size: 13px; letter-spacing: 1px;">EN</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-logo-container">
+                <img src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1780342235/xjzqe7hyaawmocobbtaa.png" id="hero-logo" alt="Market Los Primos Logo" class="hero-logo">
+            </div>
+            
+            <div class="agave-divider centered">
+                <span class="line"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22V12 M12 12C12 12 9 10 7 6 M12 12C12 12 15 10 17 6 M12 12C12 12 6 15 2 11 M12 12C12 12 18 15 22 11 M12 12C12 12 8 18 4 19 M12 12C12 12 16 18 20 19"/>
+                </svg>
+                <span class="line"></span>
+            </div>
+
+            <div class="hero-buttons">
+                <!-- 1. Script Motor Menutech -->
+                <script src="https://www.fbgcdn.com/embedder/js/ewm2.js"></script>
+                <!-- 2. Librería Menutech -->
+                <script src="https://menutech.xyz/menutechUI.min.js"></script>
+                <!-- 3. Botones -->
+                <menutech-orders id="hero-orders" cuid="16b2467c-2bfd-4195-b7cc-56a05970a678" ruid="b9f1fde0-d680-4aac-858b-3dd8a07ad9cd" background="#f57c00" color="#ffffff" data-glf-cuid="16b2467c-2bfd-4195-b7cc-56a05970a678" data-glf-ruid="b9f1fde0-d680-4aac-858b-3dd8a07ad9cd">
+                </menutech-orders>
+                <script>
+                setTimeout(() => { if(window.glfBindButtons) window.glfBindButtons(); }, 1000);
+                </script>
+            </div>
+            <p class="hero-address" id="hero-address">45 W 500 N, Logan, UT 84321</p>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="section-subtitle" id="about-subtitle" data-es="Nuestras Raíces" data-en="Our Roots">Our Roots</span>
+                    <h2 class="section-title" id="about-title" data-es="Tradición y <span>Sabor</span>" data-en="Tradition & <span>Flavor</span>">Tradition & <span>Flavor</span></h2>
+                    
+                    <div class="agave-divider">
+                        <span class="line"></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22V12 M12 12C12 12 9 10 7 6 M12 12C12 12 15 10 17 6 M12 12C12 12 6 15 2 11 M12 12C12 12 18 15 22 11 M12 12C12 12 8 18 4 19 M12 12C12 12 16 18 20 19"/>
+                        </svg>
+                        <span class="line"></span>
+                    </div>
+
+                    <p id="about-p1" data-en="Six years ago, Market Los Primos was founded as a family-owned restaurant built on hard work, dedication, and the dream of sharing the true taste of home with every guest." data-es="Hace seis años, Market Los Primos se fundó como un restaurante familiar construido con trabajo duro, dedicación y el sueño de compartir el verdadero sabor de casa con cada invitado.">Six years ago, Market Los Primos was founded as a family-owned restaurant built on hard work, dedication, and the dream of sharing the true taste of home with every guest.</p>
+                    
+                    <p id="about-p2" data-en="Its founder, Salomón, originally from the State of Mexico, arrived with the vision of creating a place where families could gather to enjoy great food, a warm atmosphere, and friendly service that makes everyone feel at home." data-es="Su fundador, Salomón, originario del Estado de México, llegó con la visión de crear un lugar donde las familias pudieran reunirse para disfrutar de una excelente comida, un ambiente cálido y un servicio amable que haga que todos se sientan como en casa.">Its founder, Salomón, originally from the State of Mexico, arrived with the vision of creating a place where families could gather to enjoy great food, a warm atmosphere, and friendly service that makes everyone feel at home.</p>
+                    
+                    <p id="about-p3" data-en="Using recipes rich in tradition, authentic flavors, and the special touch that defines homemade cooking, Market Los Primos has become a cherished part of the community. For the past six years, every dish has been prepared with passion, maintaining the quality and care that set the restaurant apart." data-es="Utilizando recetas ricas en tradición, sabores auténticos y el toque especial que define la cocina casera, Market Los Primos se ha convertido en una parte muy querida de la comunidad. Durante los últimos seis años, cada platillo ha sido preparado con pasión, manteniendo la calidad y el cuidado que distinguen al restaurante.">Using recipes rich in tradition, authentic flavors, and the special touch that defines homemade cooking, Market Los Primos has become a cherished part of the community. For the past six years, every dish has been prepared with passion, maintaining the quality and care that set the restaurant apart.</p>
+                </div>
+                <div class="about-images">
+                    <div class="hacienda-frame">
+                        <img id="about-img-1" src="https://res.cloudinary.com/dbbjxhvz5/image/upload/v1777151404/yiebnrm6l10wizbcdbp2.jpg" alt="Alta Cocina Mexicana" class="about-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery-section">
+        <div class="container">
+            <span class="section-subtitle centered" id="gallery-subtitle" data-es="Alta Cocina" data-en="Fine Cuisine">Fine Cuisine</span>
+            <h2 class="section-title centered" id="gallery-title" data-es="Auténtico <span>México</span>" data-en="Authentic <span>Mexico</span>">Authentic <span>Mexico</span></h2>
+            
+            <div class="agave-divider centered">
+                <span class="line"></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22V12 M12 12C12 12 9 10 7 6 M12 12C12 12 15 10 17 6 M12 12C12 12 6 15 2 11 M12 12C12 12 18 15 22 11 M12 12C12 12 8 18 4 19 M12 12C12 12 16 18 20 19"/>
+                </svg>
+                <span class="line"></span>
+            </div>
+
+            <div class="gallery-container-custom" id="gallery-container">
+                <!-- Gallery dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="info-section" id="info-section">
+        <div class="container">
+            <div class="info-box">
+                <span class="section-subtitle centered" id="info-subtitle" data-es="Te Esperamos" data-en="Visit Us">Visit Us</span>
+                <h2 class="section-title centered" id="info-title" data-es="Nuestra <span>Hacienda</span>" data-en="Our <span>Hacienda</span>">Our <span>Hacienda</span></h2>
+                
+                <div class="agave-divider centered">
+                    <span class="line"></span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22V12 M12 12C12 12 9 10 7 6 M12 12C12 12 15 10 17 6 M12 12C12 12 6 15 2 11 M12 12C12 12 18 15 22 11 M12 12C12 12 8 18 4 19 M12 12C12 12 16 18 20 19"/>
+                    </svg>
+                    <span class="line"></span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4 data-es="Horarios" data-en="Hours">Hours</h4>
+                        <p id="info-hours" data-es="Lunes – Viernes: 8:00 AM – 8:30 PM<br>Sábado: 8:00 AM – 7:00 PM<br>Domingo: 8:00 AM – 4:00 PM" data-en="Monday – Friday: 8:00 AM – 8:30 PM<br>Saturday: 8:00 AM – 7:00 PM<br>Sunday: 8:00 AM – 4:00 PM">Monday – Friday: 8:00 AM – 8:30 PM<br>Saturday: 8:00 AM – 7:00 PM<br>Sunday: 8:00 AM – 4:00 PM</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Reservaciones" data-en="Reservations">Reservations</h4>
+                        <p id="info-phone" data-es="(435) 755-5777" data-en="(435) 755-5777">(435) 755-5777</p>
+                    </div>
+                    <div class="info-item">
+                        <h4 data-es="Ubicación" data-en="Location">Location</h4>
+                        <p id="info-address" data-es="45 W 500 N, Logan, UT 84321" data-en="45 W 500 N, Logan, UT 84321">45 W 500 N, Logan, UT 84321</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Contacto" data-en="Contact">Contact</h4>
+                    <p id="footer-address" data-es="45 W 500 N, Logan, UT 84321" data-en="45 W 500 N, Logan, UT 84321">45 W 500 N, Logan, UT 84321</p>
+                    <p id="footer-phone" data-es="Teléfono: (435) 755-5777" data-en="Phone: (435) 755-5777">Phone: (435) 755-5777</p>
+                    <div id="social-icons" style="margin-top: 25px; display: flex; gap: 20px; justify-content: center;">
+                        <!-- Social Networks dynamically added here -->
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title" data-es="Horarios" data-en="Hours">Hours</h4>
+                    <p id="footer-hours" data-es="Lunes – Viernes: 8:00 AM – 8:30 PM<br>Sábado: 8:00 AM – 7:00 PM<br>Domingo: 8:00 AM – 4:00 PM" data-en="Monday – Friday: 8:00 AM – 8:30 PM<br>Saturday: 8:00 AM – 7:00 PM<br>Sunday: 8:00 AM – 4:00 PM">Monday – Friday: 8:00 AM – 8:30 PM<br>Saturday: 8:00 AM – 7:00 PM<br>Sunday: 8:00 AM – 4:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Traducción y Lógica Dinámica */
+        const SOCIAL_ICONS = {
+            instagram: `<svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+            facebook: `<svg style="width:24px;height:24px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>`
+        };
+
+        let currentLang = 'en';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            
+            document.querySelectorAll(`[data-${lang}]`).forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${lang}`);
+            });
+
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (!esBtn || !enBtn) return;
+
+            if (lang === 'es') {
+                esBtn.style.fontWeight = '700'; esBtn.style.color = 'var(--color-primary)';
+                enBtn.style.fontWeight = '500'; enBtn.style.color = '#a3a3a3';
+            } else {
+                enBtn.style.fontWeight = '700'; enBtn.style.color = 'var(--color-primary)';
+                esBtn.style.fontWeight = '500'; esBtn.style.color = '#a3a3a3';
+            }
+        }
+
+        function updateUI(data) {
+            if (!data) return;
+
+            if (data.logoImg) {
+                const logo = document.getElementById('hero-logo');
+                const favicon = document.getElementById('favicon');
+                if (logo) logo.src = data.logoImg;
+                if (favicon) favicon.href = data.logoImg;
+            }
+
+            if (data.heroAddress !== undefined) {
+                const addr = document.getElementById('hero-address');
+                if (addr) addr.textContent = data.heroAddress;
+            }
+
+            if (data.heroImg) {
+                const heroSection = document.getElementById('hero-section');
+                if (heroSection) heroSection.style.backgroundImage = `url('${data.heroImg}')`;
+            }
+
+            if (data.aboutImg1) {
+                const img = document.getElementById('about-img-1');
+                if (img) img.src = data.aboutImg1;
+            }
+
+            if (data.socials) {
+                const container = document.getElementById('social-icons');
+                if (container) {
+                    container.innerHTML = data.socials.map(s => `
+                        <a href="${s.url}" target="_blank" style="color: #a3a3a3; transition: color 0.3s;" onmouseover="this.style.color='#f57c00'" onmouseout="this.style.color='#a3a3a3'">
+                            ${SOCIAL_ICONS[s.platform] || ''}
+                        </a>
+                    `).join('');
+                }
+            }
+
+            if (data.gallery) {
+                const container = document.getElementById('gallery-container');
+                if (container) {
+                    container.innerHTML = data.gallery.map(img => `
+                        <div class="gallery-item">
+                            <img src="${img}" class="gallery-img" alt="Mexican Food">
+                        </div>
+                    `).join('');
+                }
+            }
+
+            applyLanguage(currentLang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.MENU_TECH_STATE) {
+                updateUI(window.MENU_TECH_STATE);
+            }
+
+            const esBtn = document.getElementById('lang-es');
+            const enBtn = document.getElementById('lang-en');
+            if (esBtn) esBtn.addEventListener('click', () => applyLanguage('es'));
+            if (enBtn) enBtn.addEventListener('click', () => applyLanguage('en'));
+            
+            applyLanguage('en');
+
+            const navbarToggler = document.getElementById('navbar-toggler');
+            const navMenu = document.getElementById('nav-menu');
+
+            navbarToggler.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        navMenu.classList.remove('active');
+                    }
+                });
+            });
+
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(5, 5, 5, 0.98)';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.9)';
+                    navbar.style.top = '0px'; /* Sube sobre el borde al scrollear */
+                } else {
+                    navbar.style.backgroundColor = 'rgba(8, 8, 8, 0.95)';
+                    navbar.style.boxShadow = 'none';
+                    navbar.style.top = '10px'; /* Vuelve debajo del borde sarape */
+                }
+            });
+        });
+    </script>
+</body>
+</html>
